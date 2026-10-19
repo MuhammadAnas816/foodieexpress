@@ -1,0 +1,418 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: #fffaf6;
+    color: #252525;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.navbar {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 3px 15px #0000000b;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo span,
+.hero h1 span {
+    color: #ff641c;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a:hover {
+    color: #ff641c;
+}
+
+.login-btn,
+.search-box button,
+.view-btn {
+    background: #ff641c;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.hero {
+    padding: 85px 7%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    background: linear-gradient(
+        120deg, #fff0e5, #fffaf6
+    );
+}
+
+.tag {
+    color: #f25c18;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 65px);
+    line-height: 1.15;
+    margin-bottom: 22px;
+}
+
+.hero p {
+    color: #666;
+    font-size: 17px;
+    max-width: 500px;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 30px;
+    box-shadow: 0 20px 50px #00000020;
+}
+
+.search-box {
+    display: flex;
+    margin-top: 30px;
+    padding: 7px;
+    background: white;
+    border-radius: 13px;
+    box-shadow: 0 6px 25px #00000012;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: none;
+    outline: none;
+    font: inherit;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 35px 7%;
+    background: white;
+    text-align: center;
+    font-weight: 700;
+}
+
+.restaurants-section {
+    padding: 80px 7%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    color: #ff641c;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.section-heading h2,
+.about h2 {
+    font-size: 34px;
+}
+
+.restaurant-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.restaurant-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 25px #0000000d;
+    transition: transform .2s;
+}
+
+.restaurant-card:hover {
+    transform: translateY(-6px);
+}
+
+.restaurant-card > img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 22px;
+}
+
+.cuisine {
+    display: inline-block;
+    background: #fff0e6;
+    color: #f25c18;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.card-body h3 {
+    font-size: 21px;
+    margin: 12px 0;
+}
+
+.card-body p {
+    color: #777;
+    font-size: 14px;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0;
+    font-size: 13px;
+}
+
+.view-btn {
+    display: block;
+    text-align: center;
+}
+
+.about {
+    text-align: center;
+    background: #fff0e6;
+    padding: 65px 7%;
+}
+
+.about p {
+    max-width: 600px;
+    margin: 15px auto;
+    color: #666;
+}
+
+footer {
+    background: #202020;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+footer p {
+    margin: 12px 0;
+}
+
+footer small {
+    color: #aaa;
+}
+
+@media (max-width: 850px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 50px;
+    }
+
+    .restaurant-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 550px) {
+    .navbar {
+        justify-content: center;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hero-image img {
+        height: 250px;
+    }
+
+    .restaurant-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        display: block;
+    }
+
+    .features {
+        gap: 15px;
+        font-size: 13px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+}
+
+/* Restaurant card layout */
+.restaurant-card { display: flex; flex-direction: column; min-width: 0; }
+.restaurant-card > img { display: block; width: 100%; height: 220px; object-fit: cover; }
+.card-body { display: flex; flex-direction: column; flex: 1; }
+.card-footer { gap: 12px; }
+.restaurant-card .view-btn { margin-top: auto; }
+@media (max-width: 600px) {
+    input, select, textarea {
+        max-width: 100%;
+        font-size: 16px;
+    }
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+/* FoodieExpress responsive navigation */
+
+.menu-toggle {
+    display: none;
+    background: #ff641c;
+    color: #fff;
+    border: 0;
+    border-radius: 9px;
+    width: 44px;
+    height: 44px;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 15px 5%;
+    }
+
+    .navbar .logo {
+        font-size: 20px;
+    }
+
+    .menu-toggle {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        margin-left: auto;
+    }
+
+    .navbar .main-navigation {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        flex-basis: 100%;
+        width: 100%;
+        order: 3;
+        gap: 5px;
+    }
+
+    .navbar .main-navigation.is-open {
+        display: flex;
+    }
+
+    .navbar .main-navigation a {
+        display: block;
+        width: 100%;
+        padding: 13px 15px;
+        font-size: 15px;
+        min-height: 44px;
+        text-align: left;
+        border-radius: 8px;
+    }
+
+    .navbar .main-navigation a:hover {
+        background: #fff1e9;
+        color: #ff641c;
+    }
+
+    .navbar .login-btn {
+        display: none;
+    }
+}
+
+
+/* Final mobile menu rules: override earlier generic nav rules */
+@media screen and (max-width: 768px) {
+    header.navbar {
+        justify-content: space-between;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    header.navbar .logo { margin: 0; }
+    header.navbar button.menu-toggle {
+        display: inline-flex;
+        flex: 0 0 44px;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        margin-left: auto;
+    }
+    header.navbar nav.main-navigation {
+        display: none;
+        flex: 0 0 100%;
+        width: 100%;
+        order: 3;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 5px;
+    }
+    header.navbar nav.main-navigation.is-open { display: flex; }
+    header.navbar nav.main-navigation a {
+        display: block;
+        width: 100%;
+        min-height: 44px;
+        padding: 12px 15px;
+        text-align: left;
+        font-size: 15px;
+    }
+    header.navbar .login-btn { display: none; }
+}
+
