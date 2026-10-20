@@ -1,0 +1,41 @@
+# ==============================================================================
+# FoodieExpress Security Hardening (.htaccess)
+# ==============================================================================
+
+# 1. Prevent Directory Browsing
+Options -Indexes
+
+# 2. Block direct access to hidden files and sensitive extensions
+<FilesMatch "(^\.|\.(sql|log|bak|config|env|git|sh|md|ini)$)">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# 3. Protect sensitive directories
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block access to config folder directly
+    RewriteRule ^config/ - [F,L]
+
+    # Block access to .git or git files
+    RewriteRule ^\.git - [F,L]
+</IfModule>
+
+# 4. HTTP Security Headers
+<IfModule mod_headers.c>
+    # Prevent Clickjacking
+    Header always set X-Frame-Options "SAMEORIGIN"
+
+    # Prevent MIME Sniffing
+    Header always set X-Content-Type-Options "nosniff"
+
+    # Enable XSS filter in browsers
+    Header always set X-XSS-Protection "1; mode=block"
+
+    # Strict Referrer Policy
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Permissions Policy (disable unnecessary browser APIs like camera, microphone)
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>

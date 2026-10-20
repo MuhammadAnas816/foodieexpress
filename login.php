@@ -6,60 +6,67 @@ $error = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    if (!validCsrfToken()) {
+    $rateLimit = checkLoginRateLimit();
+    if (!$rateLimit["allowed"]) {
+        $error = $rateLimit["message"];
+    } elseif (!validCsrfToken()) {
         http_response_code(403);
         exit("Invalid request.");
-    }
-
-    $email = strtolower(
-        trim($_POST["email"] ?? "")
-    );
-    $password = $_POST["password"] ?? "";
-
-    if (
-        !filter_var($email, FILTER_VALIDATE_EMAIL) ||
-        strlen($email) > 190 ||
-        !is_string($password)
-    ) {
-        $error = "Invalid email or password.";
     } else {
 
-        $stmt = $pdo->prepare(
-            "SELECT id, full_name, password_hash, role
-             FROM users
-             WHERE email = ?
-             LIMIT 1"
+        $email = strtolower(
+            trim($_POST["email"] ?? "")
         );
-
-        $stmt->execute([$email]);
-        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+        $password = $_POST["password"] ?? "";
 
         if (
-            $user &&
-            password_verify(
-                $password,
-                $user["password_hash"]
-            )
+            !filter_var($email, FILTER_VALIDATE_EMAIL) ||
+            strlen($email) > 190 ||
+            !is_string($password)
         ) {
-            session_regenerate_id(true);
+            recordFailedLoginAttempt();
+            $error = "Invalid email or password.";
+        } else {
 
-            $_SESSION["user_id"] = (int)$user["id"];
-            $_SESSION["user_name"] = $user["full_name"];
-            $_SESSION["role"] = $user["role"];
+            $stmt = $pdo->prepare(
+                "SELECT id, full_name, password_hash, role
+                 FROM users
+                 WHERE email = ?
+                 LIMIT 1"
+            );
 
-            if ($user["role"] === "admin") {
-                header("Location: admin/index.php");
-                exit;
-            } elseif ($user["role"] === "owner") {
-                header("Location: owner/index.php");
+            $stmt->execute([$email]);
+            $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if (
+                $user &&
+                password_verify(
+                    $password,
+                    $user["password_hash"]
+                )
+            ) {
+                clearFailedLoginAttempts();
+                session_regenerate_id(true);
+
+                $_SESSION["user_id"] = (int)$user["id"];
+                $_SESSION["user_name"] = $user["full_name"];
+                $_SESSION["role"] = $user["role"];
+
+                if ($user["role"] === "admin") {
+                    header("Location: admin/index.php");
+                    exit;
+                } elseif ($user["role"] === "owner") {
+                    header("Location: owner/index.php");
+                    exit;
+                }
+
+                header("Location: dashboard.php");
                 exit;
             }
 
-            header("Location: dashboard.php");
-            exit;
+            recordFailedLoginAttempt();
+            $error = "Invalid email or password.";
         }
-
-        $error = "Invalid email or password.";
     }
 }
 ?>
