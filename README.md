@@ -76,3 +76,4 @@ FoodieExpress is a full-featured PHP & MySQL online food ordering platform with 
 
 ## 📄 License
 This project is open source and available under the [MIT License](LICENSE).
+
