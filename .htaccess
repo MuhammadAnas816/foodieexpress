@@ -39,3 +39,4 @@ Options -Indexes
     # Permissions Policy (disable unnecessary browser APIs like camera, microphone)
     Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
 </IfModule>
+

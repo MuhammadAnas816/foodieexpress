@@ -23,3 +23,5 @@ try {
     exit("Database connection failed. Please contact the administrator.");
 }
 ?>
+
+?>

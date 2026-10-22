@@ -413,6 +413,7 @@ function adminDashboardEscape($value) {
     </div>
 
     <div class="nav-actions">
+        <a href="users.php" class="nav-link">?? Owner Access</a>
 
         <a
             href="../index.php"
@@ -678,6 +679,14 @@ function adminDashboardEscape($value) {
         </div>
 
         <div class="management-grid">
+
+            <!-- USER & OWNER ACCESS -->
+            <div class="management-card" style="border: 1px solid #bfdbfe; background: #f8faff;">
+                <div class="management-icon">??</div>
+                <h3>User & Owner Access</h3>
+                <p>Create restaurant owner accounts, assign owners to restaurants, and manage permissions.</p>
+                <a href="users.php" class="manage-btn" style="background: #0f172a;">Manage Owner Access ?</a>
+            </div>
 
             <!-- ORDER MANAGEMENT -->
 
